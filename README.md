@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OpenPolicy
 
-## Getting Started
+A Next.js demo app that integrates [OpenPolicy](https://openpolicy.sh) — an open-source policy-as-code framework for generating and displaying legal pages (Privacy Policy, Terms of Service, Cookie Policy) with cookie consent support.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Legal pages** — `/privacy`, `/terms`, and `/cookie` routes powered by `@openpolicy/react`
+- **Cookie consent** — banner and preferences panel via the OpenPolicy cookie-banner registry component
+- **Dark mode** — light/dark toggle using `next-themes`
+- **Theming** — OpenPolicy components styled with CSS variables to match the app theme
+- **shadcn UI** — shared primitives (Button, Card, Dialog, Switch, etc.)
+
+## Project structure
+
+```
+app/
+  layout.tsx          # Root layout with OpenPolicyProvider
+  page.tsx            # Home page
+  privacy/page.tsx    # Privacy Policy route
+  terms/page.tsx      # Terms of Service route
+  cookie/page.tsx     # Cookie Policy route
+components/
+  OpenPolicyProvider.tsx   # Wraps app with OpenPolicy context + consent UI
+  Header.tsx               # Site header with navigation
+  Banner.tsx               # Page banner
+  DarkModeToggle.tsx       # Light/dark switcher
+  ThemeProvider.tsx        # next-themes provider
+  ui/                      # shadcn UI primitives
+lib/
+  openpolicy.ts       # OpenPolicy SDK configuration
+  navs.ts             # Navigation links
+  utils.ts            # Shared utilities
+docs/
+  openpolicy-react-sdk-install-config-guide.md   # Full setup guide
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+```
 
-## Learn More
+Run the development server:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Build for production:
 
-## Deploy on Vercel
+```bash
+pnpm build
+pnpm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All policy and consent settings live in `lib/openpolicy.ts`. Update the `company`, `privacy`, `terms`, and `cookie` fields with your real business details before deploying to production.
+
+## Tech stack
+
+| Package | Purpose |
+|---|---|
+| `next` 16 | App framework |
+| `@openpolicy/sdk` | Policy-as-code configuration |
+| `@openpolicy/react` | Legal page and consent UI components |
+| `next-themes` | Dark/light mode |
+| `radix-ui` + `shadcn` | Accessible UI primitives |
+| `tailwindcss` 4 | Utility-first styling |
+
+## License
+
+MIT
